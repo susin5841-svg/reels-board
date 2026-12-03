@@ -5703,11 +5703,12 @@ function draw(){
     const g=s.querySelector('.grid'); const cs=[...g.children];
     cs.sort((a,b)=>Number(b.dataset[key])-Number(a.dataset[key])).forEach((c,i)=>{ c.querySelector('.rank').textContent=i+1; g.appendChild(c); });
   });
+  requestAnimationFrame(fit);
 }
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{ cat=b.dataset.c; document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b)); draw(); window.scrollTo(0,0); }));
 document.getElementById('sort').addEventListener('change',ev=>{ key=ev.target.value; draw(); });
 draw();
 // 인스타 퍼가기는 최소 폭이 약 330px 이라, 카드가 좁으면 영상을 비율대로 줄여 한 줄 5개가 들어가게 한다.
-function fit(){ document.querySelectorAll('.vid').forEach(v=>{ const s=Math.min(1, v.clientWidth/330); const f=v.querySelector('iframe'); f.style.transform='scale('+s+')'; v.style.height=Math.round(640*s)+'px'; }); }
+function fit(){ document.querySelectorAll('.vid').forEach(v=>{ if (!v.clientWidth) return; const s=Math.min(1, v.clientWidth/330); const f=v.querySelector('iframe'); f.style.transform='scale('+s+')'; v.style.height=Math.round(640*s)+'px'; }); }
 window.addEventListener('resize', fit); fit();
 </script></body></html>
